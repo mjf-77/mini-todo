@@ -13,6 +13,16 @@ class TestTodoList(unittest.TestCase):
         t = TodoList()
         with self.assertRaises(ValueError):
             t.add("   ")
+    def test_complete_todo(self):
+        t = TodoList()
+        t.add("写实验报告")
+        t.complete(0)
+        self.assertTrue(t.list_all()[0]["done"])
+
+    def test_complete_invalid_index(self):
+        t = TodoList()
+        with self.assertRaises(IndexError):
+            t.complete(0)
 
 
 if __name__ == "__main__":
